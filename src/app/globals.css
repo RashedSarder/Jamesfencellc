@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pine-50: #edf4f0;
+  --color-pine-700: #24503c;
+  --color-pine-900: #14281f;
+  --color-cedar-50: #fbf0e8;
+  --color-cedar-300: #f2a672;
+  --color-cedar-700: #a2451a;
+  --color-cedar-800: #853714;
+  --color-ink: #1b1d1a;
+}
+
+/* Font variables come from next/font on <html>, so they are resolved inline. */
+@theme inline {
+  --font-sans: var(--font-source), system-ui, sans-serif;
+  --font-display: var(--font-barlow), "Arial Narrow", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    * {
+      transition: none !important;
+    }
+  }
+
+  body {
+    @apply bg-stone-50 text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-cedar-300);
+    outline-offset: 2px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section {
+    @apply py-16 sm:py-24;
+  }
+
+  .eyebrow {
+    @apply text-sm font-bold tracking-[0.18em] uppercase;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md border-2 border-transparent px-5 py-2.5 text-center text-base font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-sm {
+    @apply min-h-11 px-4 py-2 text-sm whitespace-nowrap;
+  }
+
+  .btn-primary {
+    @apply bg-cedar-700 text-white hover:bg-cedar-800;
+  }
+
+  .btn-ghost {
+    @apply border-white/60 text-white hover:bg-white/10;
+  }
+
+  .btn-outline {
+    @apply border-pine-900 bg-white text-pine-900 hover:bg-pine-50;
+  }
+
+  .link {
+    @apply font-semibold text-pine-700 underline underline-offset-4 hover:text-cedar-700;
+  }
+
+  .icon-btn {
+    @apply grid size-11 shrink-0 place-items-center rounded-md border border-white/30 hover:bg-white/10;
+  }
+}
